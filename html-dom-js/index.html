@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text">
+    <button>Squishy</button>
+    <button>Squishy2</button>
+</body>
+<script>
+    const inputField = document.getElementsByTagName("input")[0];
+    const button = document.getElementsByTagName("button")[0];
+    const button2 = document.getElementsByTagName("button")[1];
+    button.addEventListener("click", function () { alert(inputField.value); })
+
+    button2.addEventListener("click", function printName() {
+        alert("Jānis");
+    });
+
+</script>
+
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+
+    <p>Ievadi atribūtu (marka, modelis, gads, krāsa, degviela):</p>
+
+    <input type="text" id="atributaIevade">
+    <button id="mekletPoga">Meklēt</button>
+
+    <p id="rezultats"></p>
+
+    <script>
+        let auto = {
+            marka: "Toyota",
+            modelis: "Corolla",
+            gads: 2015,
+            krāsa: "zilā",
+            degviela: "benzīns"
+        };
+
+        let ievade = document.getElementById("atributaIevade");
+        let poga = document.getElementById("mekletPoga");
+        let rezultats = document.getElementById("rezultats");
+
+        poga.addEventListener("click", function () {
+            let atributs = ievade.value.trim();
+            if (atributs in auto) {
+                rezultats.textContent = "Atribūta '" + atributs + "' vērtība ir: " + auto[atributs];
+            } else {
+                rezultats.textContent = "Šāds atribūts neeksistē objektā.";
+            }
+        });
+    </script>
+
+</body>
+
+</html>

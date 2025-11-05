@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <input type="text" id="num1" placeholder="Pirmais skaitlis">
+    <input type="text" id="num2" placeholder="Otrais skaitlis">
+    <button>Pārbaudīt</button>
+    <p id="rezultats"></p>
+
+    <script>
+        const pirmaisLaukums = document.getElementById("num1");
+        const otraisLaukums = document.getElementById("num2");
+        const spaidamaisKnopkis = document.getElementsByTagName("button")[0];
+        const burbuļteksts = document.getElementById("rezultats");
+
+        spaidamaisKnopkis.addEventListener("click", function () {
+            const a = Number(pirmaisLaukums.value);
+            const b = Number(otraisLaukums.value);
+            if (!Number.isInteger(a) || !Number.isInteger(b) || a <= 0 || b <= 0) {
+                alert("Abiem skaitļiem jābūt naturāliem (1, 2, 3, ...).");
+                return;
+            }
+            if (a >= b) {
+                alert("Pirmajam skaitlim jābūt mazākam par otro!");
+                return;
+            }
+            const vidusBurkāni = [];
+            for (let i = a + 1; i < b; i++) {
+                vidusBurkāni.push(i);
+            }
+            console.log("Skaitļi starp tiem:", vidusBurkāni.join(", "));
+            if (vidusBurkāni.length > 0) {
+                let skaitliTeksts = vidusBurkāni.join(", ");
+                burbuļteksts.textContent = "Skaitļi starp tiem: " + skaitliTeksts;
+            } else {
+                burbuļteksts.textContent = "Nav neviena skaitļa starp šiem diviem.";
+            }
+
+        });
+    </script>
+</body>
+
+</html>
